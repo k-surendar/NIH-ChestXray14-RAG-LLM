@@ -1,297 +1,187 @@
-# 🩺 NIH ChestXray14: Multi-label Thoracic Disease Classification with CNNs + RAG-Grounded LLM
+# 🩺 NIH Chest X-ray Disease Classification with Explainable AI & Streamlit
 
-> **An end-to-end Healthcare AI system for multi-label chest X-ray disease classification using Deep Learning, Grad-CAM Explainability, Retrieval-Augmented Generation (RAG), and Gemini LLM.**
+> An end-to-end AI-powered healthcare application that detects multiple thoracic diseases from chest X-ray images using Deep Learning, provides visual explanations through Grad-CAM, and generates AI-assisted clinical interpretations using Retrieval-Augmented Generation (RAG).
 
 ---
 
 ## 📌 Project Overview
 
-Chest X-ray interpretation is one of the most common diagnostic tasks in radiology. Manual analysis is time-consuming and subject to variability, especially in high-volume healthcare environments.
+This project focuses on the automatic detection of **14 thoracic diseases** from chest X-ray images using a deep learning model based on **ResNet18**. To improve model transparency, **Grad-CAM** is used to highlight the image regions responsible for predictions. The application also integrates a **Retrieval-Augmented Generation (RAG)** layer to generate informative clinical interpretations.
 
-This project presents an **AI-assisted chest X-ray interpretation system** that combines **Computer Vision** and **Generative AI** to:
-
-* Detect multiple thoracic diseases from chest X-rays.
-* Explain model predictions using **Grad-CAM**.
-* Retrieve clinically relevant disease information using **RAG (Retrieval-Augmented Generation)**.
-* Generate structured, grounded, and non-diagnostic summaries using **Google Gemini 2.5 Flash**.
-
-> **Note:** This system is designed as an assistive AI tool and **must not be used as a substitute for professional medical diagnosis.**
+A user-friendly **Streamlit web application** allows users to upload X-ray images and instantly receive disease predictions, confidence scores, Grad-CAM visualizations, and AI-generated explanations.
 
 ---
 
-# 🎯 Business Use Cases
+## 🎯 Objectives
 
-* Assist radiologists by prioritizing abnormal chest X-rays.
-* Provide AI-assisted clinical decision support.
-* Improve transparency through visual explanations (Grad-CAM).
-* Generate consistent, citation-backed interpretation reports.
-* Support workflow analytics and quality assurance.
-
----
-
-# 📊 Dataset
-
-**Dataset:** NIH ChestXray14
-
-* 112,120 frontal chest X-ray images
-* 14 thoracic disease labels
-* Multi-label classification problem
-* Publicly available through Kaggle
-
-### Disease Labels
-
-* Atelectasis
-* Cardiomegaly
-* Effusion
-* Infiltration
-* Mass
-* Nodule
-* Pneumonia
-* Pneumothorax
-* Consolidation
-* Edema
-* Emphysema
-* Fibrosis
-* Pleural Thickening
-* Hernia
+- Detect multiple thoracic diseases from chest X-ray images.
+- Improve diagnostic transparency using Explainable AI (Grad-CAM).
+- Generate AI-assisted medical interpretations using RAG.
+- Provide an interactive web interface for real-time predictions.
 
 ---
 
-# 🚀 Project Pipeline
+## 🏥 Diseases Detected
 
-```text
-Chest X-ray Image
-        │
-        ▼
-Data Preprocessing
-        │
-        ▼
-Patient-wise Train / Validation / Test Split
-        │
-        ▼
-CNN Models
-(Custom CNN | ResNet18 | VGG19)
-        │
-        ▼
-Multi-label Disease Prediction
-        │
-        ▼
-Grad-CAM Explainability
-        │
-        ▼
-Knowledge Base Retrieval (FAISS)
-        │
-        ▼
-Gemini 2.5 Flash LLM
-        │
-        ▼
-Grounded Medical Interpretation
-        │
-        ▼
-Non-Diagnostic Disclaimer
-```
+- Atelectasis
+- Cardiomegaly
+- Effusion
+- Infiltration
+- Mass
+- Nodule
+- Pneumonia
+- Pneumothorax
+- Consolidation
+- Edema
+- Emphysema
+- Fibrosis
+- Pleural Thickening
+- Hernia
 
 ---
 
-# 🧠 Models Implemented
+## 🚀 Features
 
-## 1. Custom CNN
-
-A CNN built from scratch using PyTorch.
-
-* Convolution Layers
-* Max Pooling
-* ReLU Activation
-* Fully Connected Layers
-* Sigmoid Output (14 labels)
-
----
-
-## 2. ResNet18 (Transfer Learning)
-
-* Pretrained on ImageNet
-* Final layer modified for 14 outputs
-* Best performing model
+- ✅ Multi-label Chest X-ray Classification
+- ✅ Transfer Learning with ResNet18
+- ✅ Explainable AI using Grad-CAM
+- ✅ Retrieval-Augmented Generation (RAG)
+- ✅ Fast Prediction
+- ✅ Interactive Streamlit Dashboard
+- ✅ Upload Your Own Chest X-ray
+- ✅ Confidence Scores for Each Disease
+- ✅ AI-generated Clinical Interpretation
 
 ---
 
-## 3. VGG19 (Transfer Learning)
+## 🛠️ Tech Stack
 
-* Pretrained on ImageNet
-* Fine-tuned classifier
-* Performance comparison with ResNet18
+### Programming Language
 
----
-
-# 📈 Model Performance
-
-| Model      | Epochs |   Mean AUROC |
-| ---------- | -----: | -----------: |
-| Custom CNN |      3 |   **0.6723** |
-| ResNet18   |      5 | **0.7067** ✅ |
-| VGG19      |      3 |   **0.6567** |
-
-### Best Model
-
-**ResNet18** achieved the highest Mean AUROC and was selected for the final deployment pipeline.
-
----
-
-# 🔥 Grad-CAM Explainability
-
-Grad-CAM was integrated to visualize the regions of the chest X-ray that contributed most strongly to model predictions.
-
-Features:
-
-* Original Chest X-ray
-* Heatmap Generation
-* Overlay Visualization
-* Model Interpretability
-
-This improves transparency and helps users understand model attention.
-
----
-
-# 🤖 Retrieval-Augmented Generation (RAG)
-
-A lightweight medical knowledge base was created containing descriptions of all 14 thoracic diseases.
-
-Pipeline:
-
-* Knowledge Base
-* Text Chunking
-* SentenceTransformer Embeddings
-* FAISS Vector Database
-* Semantic Retrieval
-
-Retrieved medical notes are supplied to the LLM to ensure grounded responses.
-
----
-
-# 💬 LLM Interpretation Layer
-
-Google Gemini 2.5 Flash is used to generate structured reports containing:
-
-* Predicted Findings
-* Clinical Context
-* Interpretation
-* Confidence Discussion
-* References
-* Non-Diagnostic Disclaimer
-
-Example Output:
-
-```text
-Predicted Findings
-
-• Infiltration (0.3242)
-• Effusion (0.2746)
-
-Clinical Context
-
-Infiltration refers to abnormal material within the lung parenchyma.
-
-Effusion refers to fluid accumulation within the pleural cavity.
-
-Interpretation
-
-The model indicates mild evidence suggestive of these findings.
-Confidence remains relatively low and should be interpreted cautiously.
-
-Disclaimer
-
-This AI-generated report is intended for educational and assistive
-purposes only and is not a medical diagnosis.
-```
-
----
-
-# 📂 Repository Structure
-
-```
-NIH-ChestXray14-RAG-LLM/
-│
-├── dataset.py
-├── transforms.py
-├── customcnn.py
-├── disease_notes.txt
-├── requirements.txt
-├── README.md
-├── NIH_ChestXray14_Project.ipynb
-│
-├── outputs/
-│   ├── GradCAM Images
-│   └── LLM Reports
-│
-└── models/
-    ├── Custom CNN
-    ├── ResNet18
-    └── VGG19
-```
-
----
-
-# 🛠️ Technologies Used
-
-### Programming
-
-* Python
+- Python
 
 ### Deep Learning
 
-* PyTorch
-* Torchvision
+- PyTorch
+- Torchvision
+- ResNet18
 
-### Computer Vision
+### Explainable AI
 
-* CNN
-* ResNet18
-* VGG19
-* Grad-CAM
+- Grad-CAM
+
+### Web Application
+
+- Streamlit
+
+### Backend
+
+- FastAPI
+
+### AI Interpretation
+
+- Retrieval-Augmented Generation (RAG)
 
 ### Data Processing
 
-* Pandas
-* NumPy
-* Pillow
+- Pandas
+- NumPy
+- Pillow
+- OpenCV
 
-### Evaluation
+### Visualization
 
-* AUROC
-* Precision
-* Recall
-* F1 Score
-
-### Generative AI
-
-* Google Gemini 2.5 Flash
-* Prompt Engineering
-
-### RAG
-
-* Sentence Transformers
-* FAISS
-
-### Development
-
-* Google Colab
-* GitHub
+- Matplotlib
 
 ---
 
-# ⚙️ Installation
+## 📂 Project Structure
+
+```
+Chest-Xray-Disease-Classification/
+│
+├── app.py                      # Streamlit Application
+├── predict.py                  # Prediction Script
+├── model.py                    # ResNet18 Model
+├── gradcam.py                  # Grad-CAM Implementation
+├── rag.py                      # RAG Interpretation
+├── disease_notes.txt           # Medical Knowledge Base
+├── models/
+│   └── resnet18_best.pth
+│
+├── dataset/
+│
+├── outputs/
+│   ├── predictions/
+│   └── gradcam/
+│
+├── notebooks/
+│
+├── requirements.txt
+│
+└── README.md
+```
+
+---
+
+## 📊 Model Performance
+
+| Metric | Value |
+|---------|--------|
+| Mean AUROC | **0.71** |
+| Model | ResNet18 |
+| Learning Type | Multi-label Classification |
+| Transfer Learning | Yes |
+
+---
+
+## 🖥️ Streamlit Dashboard
+
+The Streamlit application enables users to:
+
+- Upload Chest X-ray Images
+- Predict Multiple Diseases
+- Display Confidence Scores
+- Visualize Grad-CAM Heatmaps
+- Generate AI-based Clinical Interpretation
+- Provide a Clean and Interactive User Interface
+
+---
+
+## 📷 Application Preview
+
+### Home Page
+
+<img width="1835" height="857" alt="image" src="https://github.com/user-attachments/assets/651ea396-509d-4efd-9585-6d2155dc4b44" />
+
+
+### Prediction Result
+
+(Add Screenshot)
+
+### Grad-CAM Visualization
+
+<img width="1821" height="850" alt="image" src="https://github.com/user-attachments/assets/9f2aeb75-7bae-4831-ad93-d71213719027" />
+
+
+### AI-generated Interpretation
+
+<img width="1806" height="880" alt="image" src="https://github.com/user-attachments/assets/89668100-9e71-4534-9dbe-f00ff873876f" />
+
+
+---
+
+## 📦 Installation
 
 Clone the repository
 
 ```bash
-git clone https://github.com/your-username/NIH-ChestXray14-RAG-LLM.git
+git clone https://github.com/k-surendar/[(https://github.com/k-surendar/NIH-ChestXray14-RAG-LLM.git)]
 ```
 
-Move into the project folder
+Move into project folder
 
-```bash
-cd NIH-ChestXray14-RAG-LLM
-```
+
 
 Install dependencies
 
@@ -299,61 +189,56 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
----
+Run Streamlit
 
-# ▶️ How to Run
-
-1. Download the NIH ChestXray14 dataset.
-2. Update dataset paths inside the notebook.
-3. Run preprocessing.
-4. Train Custom CNN.
-5. Train ResNet18.
-6. Train VGG19.
-7. Generate Grad-CAM visualizations.
-8. Build the FAISS index.
-9. Configure your Gemini API key.
-10. Generate AI-assisted interpretation reports.
+```bash
+streamlit run NIH_app.py
+```
 
 ---
 
-# 📌 Key Features
+## 📈 Workflow
 
-* Multi-label disease classification
-* Transfer Learning
-* Explainable AI
-* Grad-CAM visualization
-* Retrieval-Augmented Generation
-* Gemini-powered interpretation
-* Citation-aware summaries
-* Safety-focused disclaimer
-* Modular PyTorch implementation
-
----
-
-# 📚 Future Improvements
-
-* DenseNet121 implementation
-* Vision Transformer (ViT)
-* MLflow experiment tracking
-* FastAPI deployment
-* Streamlit web application
-* Docker containerization
-* Cloud deployment (AWS/GCP/Azure)
+1. Upload Chest X-ray
+2. Image Preprocessing
+3. Disease Prediction using ResNet18
+4. Generate Confidence Scores
+5. Produce Grad-CAM Visualization
+6. Retrieve Relevant Medical Knowledge
+7. Generate AI Interpretation
+8. Display Results on Streamlit Dashboard
 
 ---
 
-# ⚠️ Disclaimer
+## 💡 Future Improvements
 
-This project is intended **only for educational, research, and demonstration purposes**.
-
-The generated predictions and AI summaries **must not** be interpreted as medical diagnoses or used for clinical decision-making. Any findings should always be reviewed by a qualified healthcare professional.
+- Deploy on Streamlit Community Cloud
+- Docker Containerization
+- User Authentication
+- PDF Report Generation
+- Integration with PACS/Hospital Systems
+- Support DICOM Images
+- Mobile-Friendly Interface
 
 ---
 
-# 👨‍💻 Author
+## 👨‍💻 Author
 
-**Surendar K**
+**K. Surendar**
 
-Healthcare AI | Machine Learning | Deep Learning | Computer Vision | Generative AI
+AI & Machine Learning Engineer
 
-If you found this project useful, consider giving it a ⭐ on GitHub!
+📧 Email: ksurendar2017@gmail.com
+
+🔗 LinkedIn:
+https://www.linkedin.com/in/surendar-k-a88078369
+
+💻 GitHub:
+https://github.com/k-surendar
+
+---
+
+## ⭐ If you found this project useful, don't forget to Star the repository!
+
+
+
